@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import userImg from '../../assets/Group.jpg'
 import flagImg from '../../assets/report-1.jpg'
-import './Player.css'
+// import './Player.css'
 
 const Player = ({ player }) => {
+    const [isSelected, setIsSelected]=useState(false)
     const { playerImage, playerName, playerCountry, playingRole,
         rating,
         battingStyle
@@ -20,12 +21,12 @@ const Player = ({ player }) => {
                 </figure>
                 <div className="">
                     <div className='flex items-center my-2'>
-                        <span ><img className="icon-image" src={userImg} alt="" /></span>
+                        <span ><img className="icon-image w-5 mr-1" src={userImg} alt="" /></span>
                         <h2 className="card-title">{playerName}</h2>
                     </div>
                     <div className='flex justify-between border-b-1 border-gray-300 pb-2'>
                         <span className='flex items-center my-2'>
-                            <img className="icon-image" src={flagImg} alt="" />
+                            <img className="icon-image w-5 mr-1" src={flagImg} alt="" />
                         <h2 className="font-bold text-gray-500">{playerCountry}</h2>
                             </span>
                             <span><button className="btn">{playingRole}</button></span>
@@ -37,7 +38,7 @@ const Player = ({ player }) => {
                     </div>
                     <div className="flex justify-between mb-2">
                         <h4><span className='font-bold'>Price:</span> ${price}</h4>
-                        <button className="btn btn-primary">Choose Player</button>
+                        <button disabled={isSelected} onClick={()=> setIsSelected(true)} className="btn ">{isSelected?'Selected':'ChoosePlayer'}</button>
                     </div>
                 </div>
             </div>

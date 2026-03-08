@@ -1,46 +1,49 @@
 
 import './App.css'
-import navImg from './assets/logo.png'
-import dollarImg from './assets/dollar-1.png'
-import bannerImg from './assets/banner-main.png'
-import { Suspense } from 'react'
+import { Suspense, useState } from 'react'
 import AvailablePlayers from './components/AvailablePlayers/AvailablePlayers'
+import SelectedPlayers from './components/SelectedPlayers/SelectedPlayers'
+import Navbar from './components/Navbar/Navbar'
+import Banner from './components/Banner/Banner'
 
-const fetchPlayers = async ()=>{
- const res = await fetch("/players.json")
- return res.json()
+const fetchPlayers = async () => {
+  const res = await fetch("/players.json")
+  return res.json()
   // console.log(url)
 }
 
 function App() {
   const playerPromise = fetchPlayers();
+  const [toggle, setToggle]=useState(true)
 
   return (
     <>
-    <div className="navbar max-w-[1200px] mx-auto">
-  <div className="flex-1">
-    <a className=" text-xl">
-      <img src={navImg} alt="" />
-    </a>
-  </div>
-  <div className="flex items-center">
-    <span className='mr-1'>6000000000</span>
-    <span className='mr-1'>Coin</span>
-    <img src={dollarImg} alt="" />
-  </div>
-</div>
+      
+        <Navbar></Navbar>
+        <Banner></Banner>
+      
 
-    <div className='banner-container rounded-2xl text-center items-center p-15 max-w-[1200px] mx-auto'>
-      <div className=' flex justify-center mb-5'><img  src={bannerImg} alt="" /></div>
-      <h2 className='font-bold text-white text-2xl mb-5'>Assemble Your Ultimate Dream 11 Cricket Team</h2>
-      <h4 className='text-gray-400 mb-5'>Beyond Boundaries Beyond Limits</h4>
-      <button className="btn bg-[#E7FE29]">Claim Free Credit</button>
+      
 
-    </div>
-    
-<Suspense fallback={<span className="loading loading-spinner text-error"></span>}>
-  <AvailablePlayers playerPromise={playerPromise}></AvailablePlayers>
-</Suspense>
+      <div className=' max-w-[1200px] my-10 mx-auto '>
+        <div className='flex justify-between'>
+          <h1 className='text-2xl font-bold'>Available Players: </h1>
+        <div>
+          <button onClick={()=> setToggle(true)} className={` btn font-bold rounded-l-xl  border-r-0 py-3 px-4 ${toggle===true?"bg-[#E7FE29]":""}`}>Available</button>
+          <button onClick={()=> setToggle(false)} className={`btn text-gray-400 font-semibold rounded-r-xl border-l-0 py-3 px-4 ${toggle===false? "bg-[#E7FE29]":""} `}>Selected <span>(0)</span></button>
+        </div>
+        </div>
+      </div>
+{
+  toggle===true? <Suspense fallback={<span className="loading loading-spinner text-error"></span>}>
+        <AvailablePlayers playerPromise={playerPromise}></AvailablePlayers>
+      </Suspense>: <Suspense>
+        <SelectedPlayers></SelectedPlayers>
+      </Suspense>
+}
+      
+
+      
 
     </>
   )
