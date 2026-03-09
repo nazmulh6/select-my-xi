@@ -1,7 +1,7 @@
 import React, { use } from 'react';
 import Player from '../Player/Player';
 
-const AvailablePlayers = ({playerPromise}) => {
+const AvailablePlayers = ({playerPromise, availableBalance, setAvailableBalance}) => {
     const availablePlayers = use(playerPromise)
     console.log(availablePlayers)
     return (
@@ -9,7 +9,7 @@ const AvailablePlayers = ({playerPromise}) => {
            
         <div className='grid grid-cols-1 md:grid-cols-3 gap-4 '>
             {
-            availablePlayers.map(player => <Player player={player}></Player>)
+            availablePlayers.map(player => <Player availableBalance={availableBalance} setAvailableBalance={setAvailableBalance} player={player}></Player>)
         }
         </div>
         </section>

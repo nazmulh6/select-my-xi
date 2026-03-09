@@ -11,15 +11,16 @@ const fetchPlayers = async () => {
   return res.json()
   // console.log(url)
 }
-
+const playerPromise = fetchPlayers();
 function App() {
-  const playerPromise = fetchPlayers();
-  const [toggle, setToggle]=useState(true)
+  
+  const [toggle, setToggle]=useState(true);
+  const [availableBalance, setAvailableBalance]=useState(600000000)
 
   return (
     <>
       
-        <Navbar></Navbar>
+        <Navbar availableBalance={availableBalance}></Navbar>
         <Banner></Banner>
       
 
@@ -35,9 +36,11 @@ function App() {
         </div>
       </div>
 {
-  toggle===true? <Suspense fallback={<span className="loading loading-spinner text-error"></span>}>
-        <AvailablePlayers playerPromise={playerPromise}></AvailablePlayers>
-      </Suspense>: <Suspense>
+  toggle===true? 
+  <Suspense fallback={<span className="loading loading-spinner text-error"></span>}>
+        <AvailablePlayers playerPromise={playerPromise} availableBalance={availableBalance} setAvailableBalance={setAvailableBalance}></AvailablePlayers>
+      </Suspense>:
+       <Suspense>
         <SelectedPlayers></SelectedPlayers>
       </Suspense>
 }
