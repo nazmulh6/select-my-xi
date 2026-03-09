@@ -1,14 +1,15 @@
 import React from 'react';
-import bannerImg from '../../assets/banner-main.png'
+import ChoosenPlayer from '../ChoosenPlayer/ChoosenPlayer';
+// import ChoosenPlayer from '../ChoosenPlayer/ChoosenPlayer';
+// import bannerImg from '../../assets/banner-main.png'
 
-const SelectedPlayers = () => {
+const SelectedPlayers = ({purchasePlayers}) => {
+    // console.log(purchasePlayers)
     return (
-        <div className='flex gap-20 items-center max-w-[1200px] mx-auto rounded-xl border-2 border-amber-400'>
-            <img src={bannerImg} alt="" />
-            <div className=''>
-                <h2 className='font-bold'>Tamim Iqbal</h2>
-                <h3 className='font-semibold text-gray-300'>Left hand bat</h3>
-            </div>
+        <div className='max-w-[1200px] mx-auto'>
+            {
+                purchasePlayers.map(player=> <ChoosenPlayer player={player}></ChoosenPlayer>)
+            }
         </div>
     );
 };

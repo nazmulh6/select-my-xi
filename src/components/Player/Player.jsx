@@ -3,7 +3,7 @@ import userImg from '../../assets/Group.jpg'
 import flagImg from '../../assets/report-1.jpg'
 // import './Player.css'
 
-const Player = ({ player, availableBalance, setAvailableBalance }) => {
+const Player = ({ player, availableBalance, setAvailableBalance, purchasePlayers,setPurchasePlayers }) => {
     const [isSelected, setIsSelected]=useState(false)
     const { playerImage, playerName, playerCountry, playingRole,
         rating,
@@ -12,13 +12,15 @@ const Player = ({ player, availableBalance, setAvailableBalance }) => {
     } = player;
     // console.log(player)
 
-    const handleSelected =()=>{
+    const handleSelected =(availablePlayers)=>{
         if(availableBalance<price){
 alert('Not enough Coins!!')
 return;
         }
-        setIsSelected(true), setAvailableBalance(availableBalance-price)
-    }
+        setIsSelected(true);
+        setAvailableBalance(availableBalance-price);
+        setPurchasePlayers([...purchasePlayers, availablePlayers]);
+    } 
 
     return (
         <div className='card-container'>
@@ -47,7 +49,7 @@ return;
                     </div>
                     <div className="flex justify-between mb-2">
                         <h4><span className='font-bold'>Price:</span> ${price}</h4>
-                        <button disabled={isSelected} onClick={()=> {handleSelected()}} className="btn ">{isSelected?'Selected':'ChoosePlayer'}</button>
+                        <button disabled={isSelected} onClick={()=> {handleSelected(player)}} className="btn ">{isSelected?'Selected':'ChoosePlayer'}</button>
                     </div>
                 </div>
             </div>
