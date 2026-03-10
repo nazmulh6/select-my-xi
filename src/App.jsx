@@ -5,6 +5,7 @@ import AvailablePlayers from './components/AvailablePlayers/AvailablePlayers'
 import SelectedPlayers from './components/SelectedPlayers/SelectedPlayers'
 import Navbar from './components/Navbar/Navbar'
 import Banner from './components/Banner/Banner'
+import Footer from './components/Footer/Footer'
 
 const fetchPlayers = async () => {
   const res = await fetch("/players.json")
@@ -17,7 +18,13 @@ function App() {
   const [toggle, setToggle]=useState(true);
   const [availableBalance, setAvailableBalance]=useState(6000000000);
   const [purchasePlayers, setPurchasePlayers]=useState([]);
-  // console.log(purchasePlayers)
+  const removePlayer =(p)=>{
+    console.log(p)
+     const filteredData = purchasePlayers.filter(plr=>plr.playerName !== p.playerName)
+     setPurchasePlayers(filteredData)
+     setAvailableBalance(availableBalance+p.price)
+  }
+ 
 
   return (
     <>
@@ -39,10 +46,12 @@ function App() {
         <AvailablePlayers purchasePlayers={purchasePlayers} setPurchasePlayers={setPurchasePlayers} playerPromise={playerPromise} availableBalance={availableBalance} setAvailableBalance={setAvailableBalance}></AvailablePlayers>
       </Suspense>:
        <Suspense>
-        <SelectedPlayers purchasePlayers={purchasePlayers} ></SelectedPlayers>
+        <SelectedPlayers purchasePlayers={purchasePlayers} removePlayer={removePlayer} ></SelectedPlayers>
       </Suspense>
-}
+
       
+}
+      <Suspense><Footer></Footer></Suspense>
 
       
 

@@ -49,7 +49,7 @@ return;
                     </div>
                     <div className="flex justify-between mb-2">
                         <h4><span className='font-bold'>Price:</span> ${price}</h4>
-                        <button disabled={isSelected} onClick={()=> {handleSelected(player)}} className="btn ">{isSelected?'Selected':'ChoosePlayer'}</button>
+                        <button disabled={isSelected} onClick={()=> {handleSelected(player)}} className="btn ">{isSelected?'Selected':'Choose Player'}</button>
                     </div>
                 </div>
             </div>
